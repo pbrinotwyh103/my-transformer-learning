@@ -18,7 +18,7 @@ class DecoderLayer(nn.Module):
         self.norm3=LayerNorm(d_model=d_model)
         self.dropout3=nn.Dropout(p=drop_prob)
 
-    def forward(self,dec,enc,trg_mask,src_mask):
+    def forward(self,dec,enc,trg_mask,src_mask,rope=None):
         residual=dec
         x=self.self_attention(q=dec,k=dec,v=dec,mask=trg_mask)
         x=self.dropout1(x)
@@ -26,7 +26,7 @@ class DecoderLayer(nn.Module):
 
         if enc is not None:
             residual=x
-            x=self.enc_dec_attention(q=x,k=enc,v=enc,mask=src_mask)
+            x=self.enc_dec_attention(q=x,k=enc,v=enc,mask=src_mask,rope=None)
             x=self.dropout2(x)
             x=self.norm2(x+residual)
 

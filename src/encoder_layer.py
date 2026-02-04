@@ -13,9 +13,9 @@ class EncoderLayer(nn.Module):
         self.norm2=LayerNorm(d_model=d_model)
         self.dropout2=nn.Dropout(p=drop_prob)
 
-    def forward(self,x,mask=None):
+    def forward(self,x,mask=None,rope=None):
         residual=x
-        x=self.attention(q=x,k=x,v=x,mask=mask)
+        x=self.attention(q=x,k=x,v=x,mask=mask,rope=rope)
         x=self.dropout1(x)
         x=self.norm1(x+residual)
 

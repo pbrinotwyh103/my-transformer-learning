@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 import math
+from src.rope import apply_rotary_pos_emb
 
 class ScaleDotProductAttention(nn.Module):
     def __init__(self):
@@ -28,9 +29,14 @@ class MultiHeadAttention(nn.Module):
 
         self.w_concat=nn.Linear(d_model,d_model)
 
-    def forward(self,q,k,v,mask=None):
+    def forward(self,q,k,v,mask=None,rope=None):
         q,k,v=self.w_q(q),self.w_k(k),self.w_v(v)
         q,k,v=self.split(q),self.split(k),self.split(v)
+
+        if rope is not None:
+            cos,sin=rope
+            q,k=apply_rotary_pos_emb(q,k,cos,sin)
+
         out,attention=self.attention(q,k,v,mask=mask)
         out=self.concat(out)
         out=self.w_concat(out)

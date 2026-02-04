@@ -19,8 +19,8 @@ class Encoder(nn.Module):
             for _ in range(n_layers)
         ])
     
-    def forward(self,x,s_mask):
+    def forward(self,x,s_mask,rope=None):
         x=self.emb(x)
         for layer in self.layers:
-            x=layer(x,s_mask)
+            x=layer(x,s_mask,rope=rope)
         return x

@@ -18,8 +18,8 @@ class Decoder(nn.Module):
             for _ in range(n_layers)
         ])
 
-    def forward(self,trg,enc_src,trg_mask,src_mask):
+    def forward(self,trg,enc_src,trg_mask,src_mask,rope=None):
         trg=self.emb(trg)
         for layer in self.layers:
-            trg=layer(trg,enc_src,trg_mask,src_mask)
+            trg=layer(trg,enc_src,trg_mask,src_mask,rope=rope)
         return trg
